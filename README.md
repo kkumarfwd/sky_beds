@@ -24,19 +24,45 @@ On a phone: drag the left side to move, drag the right side to look, and use the
 
 ## Features
 
-- Four teams on floating islands, with iron, gold, diamond and emerald generators
+- Up to eight teams on floating islands, with iron, gold, diamond and emerald generators
+- Shared team generator: when a teammate collects iron or gold from your island's generator, everyone on the team gets the same amount
 - Item shop (wool, planks, end stone, swords up to emerald, armor up to emerald, bow and arrows, telepearls, golden apples) and team upgrades
-- Bridging with a placement preview, team chests, and bots on Easy, Normal or Hard
+- Bridging with a placement preview, and bots on Easy, Normal or Hard
+- **Team Crate** (wooden chest): shared by your whole team, so you can leave items for teammates. Synced in multiplayer.
+- **Personal Chest** (purple chest): your own private stash. Nobody else can take from it, and it opens from any purple chest.
+
+## Team upgrades
+
+| Upgrade | Cost | What it does |
+|---|---|---|
+| Sharpened Swords | 4 diamonds | +1 damage for your team |
+| Reinforced Armor I/II | 2 / 4 diamonds | -8% damage taken per level |
+| Iron Forge I/II | 2 / 4 diamonds | Your generator spawns faster |
+| Heal Pool | 3 diamonds | Your team heals quickly while on your island |
+| Miner's Haste I/II | 2 / 4 diamonds | Your team breaks blocks faster |
+| Quick Respawn | 3 diamonds | Your team respawns 2 seconds sooner |
+| Alarm Trap | 1 diamond | The next enemy to reach your bed is slowed and your team is warned. Buy again after it goes off. |
 
 ## Game modes
 
-| Mode | What's different |
-|---|---|
-| Classic | The full game. Build up, then break their beds. |
-| Rush | Start with a stone sword and 64 wool, generators run twice as fast, beds break at 5:00. |
-| Lucky Blocks | Yellow ? blocks keep appearing on the middle islands. Break one for loot, or a nasty surprise. |
-| Duos | Two players per team. Team up with a friend, or a bot fights beside you. |
-| One Life | No beds. Everyone starts geared up, and your first death is your last. |
+| Mode | Teams | What's different |
+|---|---|---|
+| Classic | 1v1v1v1 | The full game. Build up, then break their beds. |
+| Duel | 1v1 | Just you and one rival. |
+| Duos | 2v2v2v2 | Two per team. |
+| Trios | 3v3v3v3 | Three per team. |
+| Squads | 4v4v4v4 | Four per team. |
+| 3v3v3 | 3v3v3 | Three teams of three. |
+| 5v5 | 5v5 | Two teams of five. |
+| 8v8 | 8v8 | Two teams of eight. |
+| 8-Player Solo | 1v1v1v1v1v1v1v1 | Eight islands, eight players, one winner. |
+| Rush | 1v1v1v1 | Stone sword and 64 wool, generators twice as fast, beds break at 5:00. |
+| Lucky Blocks | 1v1v1v1 | Yellow ? blocks keep appearing. Loot, or a nasty surprise. |
+| One Life | 1v1v1v1 | No beds. Everyone starts geared up. |
+| Moon Gravity | 1v1v1v1 | Low gravity: huge jumps and floaty falls. |
+| TNT Rain | 1v1v1v1 | Lots of fast TNT keeps falling from the sky. |
+| Bow Brawl | 1v1v1v1 | Everyone gets a bow, and arrows refill by themselves. |
+| Gold Rush | 1v1v1v1 | Generators run 3x faster and everyone starts with a diamond sword. |
 
 When you host a room, your friends play the mode you pick. Everyone picks a team color in the lobby, and the host can fill empty spots with bots.
 
