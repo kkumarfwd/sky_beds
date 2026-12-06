@@ -442,7 +442,10 @@ body.touch .ctl-desk,body:not(.touch) .ctl-touch{display:none}
 'use strict';
 const T = THREE;
 const $ = s => document.querySelector(s);
-const isTouch = (window.matchMedia && matchMedia('(pointer: coarse)').matches) || ('ontouchstart' in window);
+/* touch-screen laptops report touch support even when you play with a mouse, so only start in touch mode
+   when there is no fine pointer, and switch modes live depending on what you actually use */
+const _mm=q=>!!(window.matchMedia&&matchMedia(q).matches);
+let isTouch = _mm('(pointer: coarse)') || (('ontouchstart' in window) && !_mm('(any-pointer: fine)'));
 document.body.classList.toggle('touch', isTouch);
 
 /* ---------------- constants ---------------- */
@@ -2427,6 +2430,12 @@ canvas.addEventListener('mousedown',e=>{
 addEventListener('mouseup',e=>{ if(e.button===0){ dragging=false; useUp(); } if(e.button===2){ rmb=false; input.placeR=false; releaseDraw(); } });
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
 canvas.addEventListener('wheel',e=>{ if(game&&game.state==='play'){ const l=slotList(), i=Math.max(0,l.indexOf(heldKey())); selectSlot(l[(i+(e.deltaY>0?1:l.length-1))%l.length]); } },{passive:true});
+function setTouchMode(v){
+  if(isTouch===v) return; isTouch=v; noLock=v||!canvas.requestPointerLock; lockFails=0; if(v) releaseLock();
+  hudCache.lh=null; hudCache.chest=null; hudCache.near=null; syncSettingsUI();
+}
+addEventListener('pointermove',e=>{ if(e.pointerType==='mouse'&&isTouch&&(Math.abs(e.movementX)+Math.abs(e.movementY))>0) setTouchMode(false); });
+addEventListener('pointerdown',e=>{ if(e.pointerType==='mouse'&&isTouch) setTouchMode(false); else if(e.pointerType==='touch'&&!isTouch) setTouchMode(true); });
 const KEYMAP={KeyW:'f',ArrowUp:'f',KeyS:'b',ArrowDown:'b',KeyA:'l',KeyD:'r'};
 addEventListener('keydown',e=>{
   if(!game) return;
@@ -2501,6 +2510,7 @@ document.querySelectorAll('#diffSeg button').forEach(b=>b.addEventListener('clic
 function syncSettingsUI(){
   document.querySelectorAll('#slSeg button').forEach(b=>b.classList.toggle('on',(b.dataset.v==='on')===settings.shiftLock));
   document.querySelectorAll('#viewSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===settings.view));
+  document.body.classList.toggle('touch',isTouch);
   $('#slNote').textContent=isTouch
     ?(settings.shiftLock?'Shift lock on: your character always faces where the camera looks.':'Shift lock off: your character turns to face the way you walk.')
     :(settings.shiftLock?'Shift lock on: the mouse stays locked in the middle and the camera turns with it. Press L in a game to switch.':'Shift lock off: your mouse is free. Hold right click and drag to turn the camera, and clicks act where the cursor points.');
